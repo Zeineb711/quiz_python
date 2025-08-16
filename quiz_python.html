@@ -1,0 +1,1239 @@
+# quiz_python_200.py
+
+def afficher_question(niveau, question, options):
+    print(f"\nNiveau {niveau} : {question}")
+    for i, option in enumerate(options):
+        print(f"{i + 1}. {option}")
+
+def verifier_reponse(reponse_utilisateur, bonne_reponse):
+    return reponse_utilisateur - 1 == bonne_reponse
+
+def lancer_quiz(quiz_data):
+    print("✨ Bienvenue dans le Quiz Progressif Python (200 niveaux) ✨")
+    score = 0
+    for item in quiz_data:
+        afficher_question(item["niveau"], item["question"], item["options"])
+        
+        while True:
+            try:
+                choix = int(input("Votre réponse (1-4) : "))
+                if 1 <= choix <= 4:
+                    break
+                else:
+                    print("❗ Entrez un nombre entre 1 et 4.")
+            except ValueError:
+                print("❗ Veuillez entrer un nombre valide.")
+        
+        if verifier_reponse(choix, item["answer"]):
+            print("✅ Correct !")
+            score += 1
+        else:
+            bonne = item['options'][item['answer']]
+            print(f"❌ Incorrect. La bonne réponse était : {bonne}")
+    
+    print(f"\n🎉 Quiz terminé ! Vous avez obtenu {score} / {len(quiz_data)}.")
+
+if __name__ == "__main__":
+    from quiz_questions import quiz_data
+    lancer_quiz(quiz_data)
+    quiz_data = [
+    {
+        "niveau": 1,
+        "question": "Quelle est la bonne façon de déclarer une variable en Python ?",
+        "options": ["var x = 5", "x = 5", "int x = 5", "declare x = 5"],
+        "answer": 1
+    },
+    {
+        "niveau": 2,
+        "question": "Que fait cette ligne de code ?\nprint(3 + 4 * 2)",
+        "options": ["14", "11", "10", "Erreur"],
+        "answer": 1
+    },
+    {
+        "niveau": 3,
+        "question": "Que retourne cette condition ?\nif 10 > 5:\n    print('Oui')\nelse:\n    print('Non')",
+        "options": ["'Non'", "'Oui'", "Erreur de syntaxe", "Rien"],
+        "answer": 1
+    },
+    {
+        "niveau": 4,
+        "question": "Quel est le résultat de cette boucle ?\nfor i in range(3):\n     print(i)",
+        "options": ["0 1 2", "1 2 3", "3 2 1", "Erreur"],
+        "answer": 0
+    },
+    {
+        "niveau": 5,
+        "question": "Comment définir une fonction en Python ?",
+        "options": ["function greet():", "def greet():", "fun greet()", "define greet():"],
+        "answer": 1
+    },
+    {
+        "niveau": 6,
+        "question": "Comment ajouter un élément à une liste appelée fruits ?",
+        "options": ["fruits.add('pomme')", "fruits.append('pomme')", "fruits.insert('pomme')", "fruits.push('pomme')"],
+        "answer": 1
+    },
+    {
+        "niveau": 7,
+        "question": "Que fait cette ligne ?\nprint(len('Python'))",
+        "options": ["6", "5", "Erreur", "7"],
+        "answer": 0
+    },
+    {
+        "niveau": 8,
+        "question": "Quelle syntaxe est correcte pour un dictionnaire en Python ?",
+        "options": ["d = {'nom': 'Ali', 'âge': 25}", "d = ['nom' => 'Ali', 'âge' => 25]", "d = (nom: 'Ali', âge: 25)", "d = {'nom' => 'Ali', 'âge' => 25}"],
+        "answer": 0
+    },
+    {
+        "niveau": 9,
+        "question": "Que fait la fonction range(5) ?",
+        "options": ["Crée une liste [0,1,2,3,4]", "Crée une liste [1,2,3,4,5]", "Crée une liste [0,1,2,3,4,5]", "Erreur"],
+        "answer": 0
+    },
+    {
+        "niveau": 10,
+        "question": "Comment gérer une exception en Python ?",
+        "options": ["try: ... except: ...", "catch ...", "error ...", "handle ..."],
+        "answer": 0
+    },
+    {
+        "niveau": 11,
+        "question": "Quelle est la sortie de ce code ?\nprint(''.join(['P', 'y', 't', 'h', 'o', 'n']))",
+        "options": ["Python", "P y t h o n", "['P', 'y', 't', 'h', 'o', 'n']", "Erreur"],
+        "answer": 0
+    },
+    {
+        "niveau": 12,
+        "question": "Que fait le mot-clé 'pass' en Python ?",
+        "options": ["Ignore un bloc de code", "Arrête la boucle", "Déclare une variable", "Crée une fonction"],
+        "answer": 0
+    },
+    {
+        "niveau": 13,
+        "question": "Quel est le résultat de :\nprint(type(3.14))",
+        "options": ["<class 'float'>", "<class 'int'>", "<class 'str'>", "<class 'double'>"],
+        "answer": 0
+    },
+    {
+        "niveau": 14,
+        "question": "Comment déclarer une classe en Python ?",
+        "options": ["class MonObjet:", "def MonObjet:", "object MonObjet:", "new MonObjet()"],
+        "answer": 0
+    },
+    {
+        "niveau": 15,
+        "question": "Quel mot-clé utilise-t-on pour hériter d'une classe ?",
+        "options": ["inherits", "extends", "super", "class Enfant(Parent):"],
+        "answer": 3
+    },
+    {
+        "niveau": 16,
+        "question": "Que fait cette expression ?\n[ x*x for x in range(5) ]",
+        "options": ["[0,1,4,9,16]", "[1,4,9,16,25]", "Erreur", "[0,1,2,3,4]"],
+        "answer": 0
+    },
+    {
+        "niveau": 17,
+        "question": "Comment ouvrir un fichier en lecture ?",
+        "options": ["open('fichier.txt', 'r')", "open('fichier.txt', 'w')", "open('fichier.txt', 'a')", "read('fichier.txt')"],
+        "answer": 0
+    },
+    {
+        "niveau": 18,
+        "question": "Quel module standard sert à générer des nombres aléatoires ?",
+        "options": ["random", "math", "sys", "os"],
+        "answer": 0
+    },
+    {
+        "niveau": 19,
+        "question": "Que signifie '__init__' dans une classe Python ?",
+        "options": ["Constructeur", "Méthode privée", "Attribut statique", "Méthode magique pour addition"],
+        "answer": 0
+    },
+    {
+        "niveau": 20,
+        "question": "Quelle est la syntaxe correcte pour un décorateur en Python ?",
+        "options": ["@decorateur", "#decorateur", "$decorateur", "%decorateur"],
+        "answer": 0
+    },
+    {
+        "niveau": 21,
+        "question": "Quelle est la différence entre une liste et un tuple ?",
+        "options": ["Les listes sont immuables", "Les tuples sont immuables", "Les listes sont plus rapides", "Aucune différence"],
+        "answer": 1
+    },
+    {
+        "niveau": 22,
+        "question": "Quel est le résultat de :\nprint(bool(''))",
+        "options": ["True", "False", "Erreur", "None"],
+        "answer": 1
+    },
+    {
+        "niveau": 23,
+        "question": "Que fait la méthode 'strip()' sur une chaîne ?",
+        "options": ["Supprime les espaces en début et fin", "Supprime tous les espaces", "Convertit en majuscules", "Remplace les caractères"],
+        "answer": 0
+    },
+    {
+        "niveau": 24,
+        "question": "Quelle est la sortie ?\nprint(5 // 2)",
+        "options": ["2", "2.5", "3", "Erreur"],
+        "answer": 0
+    },
+    {
+        "niveau": 25,
+        "question": "Comment concaténer deux chaînes str1 et str2 ?",
+        "options": ["str1 + str2", "str1.append(str2)", "concat(str1, str2)", "str1 & str2"],
+        "answer": 0
+    },
+    {
+        "niveau": 26,
+        "question": "Que fait la fonction 'enumerate()' ?",
+        "options": ["Compte les éléments d'une liste", "Itère avec index et valeur", "Trie une liste", "Supprime les doublons"],
+        "answer": 1
+    },
+    {
+        "niveau": 27,
+        "question": "Quelle est la sortie ?\nprint(list(range(2, 7)))",
+        "options": ["[2, 3, 4, 5, 6]", "[2, 3, 4, 5, 6, 7]", "[1, 2, 3, 4, 5, 6]", "Erreur"],
+        "answer": 0
+    },
+    {
+        "niveau": 28,
+        "question": "Quel type de données représente True et False ?",
+        "options": ["int", "bool", "str", "float"],
+        "answer": 1
+    },
+    {
+        "niveau": 29,
+        "question": "Quelle est la syntaxe correcte d'un commentaire sur une ligne ?",
+        "options": ["# commentaire", "// commentaire", "/* commentaire */", "-- commentaire"],
+        "answer": 0
+    },
+    {
+        "niveau": 30,
+        "question": "Que fait 'import math' ?",
+        "options": ["Importe la bibliothèque mathématique", "Crée une variable math", "Exécute un calcul", "Rien"],
+        "answer": 0
+    },
+    {
+        "niveau": 31,
+        "question": "Quel est le résultat ?\nprint(2 ** 3)",
+        "options": ["8", "6", "9", "Erreur"],
+        "answer": 0
+    },
+    {
+        "niveau": 32,
+        "question": "Quelle fonction permet d'obtenir un nombre aléatoire entre 0 et 1 ?",
+        "options": ["random.random()", "math.rand()", "randint(0,1)", "random.randint()"],
+        "answer": 0
+    },
+    {
+        "niveau": 33,
+        "question": "Que fait 'len()' quand elle est appliquée à une liste ?",
+        "options": ["Retourne le nombre d'éléments", "Retourne la taille mémoire", "Retourne la dernière valeur", "Erreur"],
+        "answer": 0
+    },
+    {
+        "niveau": 34,
+        "question": "Quelle est la différence entre '==' et '=' ?",
+        "options": ["'==' compare, '=' assigne", "'==' assigne, '=' compare", "Les deux sont identiques", "Erreur"],
+        "answer": 0
+    },
+    {
+        "niveau": 35,
+        "question": "Quelle est la syntaxe correcte pour une boucle while ?",
+        "options": ["while condition:", "while (condition)", "while condition {}", "while condition then"],
+        "answer": 0
+    },
+    {
+        "niveau": 36,
+        "question": "Que fait 'break' dans une boucle ?",
+        "options": ["Interrompt la boucle", "Ignore une itération", "Continue la boucle", "Rien"],
+        "answer": 0
+    },
+    {
+        "niveau": 37,
+        "question": "Que fait 'continue' dans une boucle ?",
+        "options": ["Passe à l'itération suivante", "Interrompt la boucle", "Sort de la fonction", "Rien"],
+        "answer": 0
+    },
+    {
+        "niveau": 38,
+        "question": "Quel est le résultat de :\nprint(type([]))",
+        "options": ["<class 'list'>", "<class 'tuple'>", "<class 'dict'>", "<class 'set'>"],
+        "answer": 0
+    },
+    {
+        "niveau": 39,
+        "question": "Comment écrire un commentaire multi-lignes ?",
+        "options": ["''' commentaire '''", "# commentaire", "// commentaire", "<!-- commentaire -->"],
+        "answer": 0
+    },
+    {
+        "niveau": 40,
+        "question": "Que fait la méthode 'keys()' d'un dictionnaire ?",
+        "options": ["Retourne les clés", "Retourne les valeurs", "Retourne les items", "Supprime les clés"],
+        "answer": 0
+    },
+    {
+        "niveau": 41,
+        "question": "Que fait la méthode 'values()' d'un dictionnaire ?",
+        "options": ["Retourne les valeurs", "Retourne les clés", "Retourne les items", "Supprime les valeurs"],
+        "answer": 0
+    },
+    {
+        "niveau": 42,
+        "question": "Quel mot-clé crée une variable globale dans une fonction ?",
+        "options": ["global", "local", "nonlocal", "static"],
+        "answer": 0
+    },
+    {
+        "niveau": 43,
+        "question": "Que fait la méthode 'append()' ?",
+        "options": ["Ajoute un élément à une liste", "Supprime un élément", "Trie une liste", "Copie une liste"],
+        "answer": 0
+    },
+    {
+        "niveau": 44,
+        "question": "Quelle est la différence entre 'is' et '==' ?",
+        "options": ["'is' compare l'identité, '==' compare la valeur", "'is' compare la valeur, '==' l'identité", "Les deux sont identiques", "Erreur"],
+        "answer": 0
+    },
+    {
+        "niveau": 45,
+        "question": "Quel est le type d'un set ?",
+        "options": ["set", "list", "dict", "tuple"],
+        "answer": 0
+    },
+    {
+        "niveau": 46,
+        "question": "Que fait la méthode 'pop()' sur une liste ?",
+        "options": ["Supprime et retourne le dernier élément", "Ajoute un élément", "Trie la liste", "Copie la liste"],
+        "answer": 0
+    },
+    {
+        "niveau": 47,
+        "question": "Que signifie 'lambda' ?",
+        "options": ["Fonction anonyme", "Boucle", "Classe", "Variable"],
+        "answer": 0
+    },
+    {
+        "niveau": 48,
+        "question": "Quelle est la syntaxe correcte pour définir un générateur ?",
+        "options": ["def gen(): yield 1", "def gen(): return 1", "def gen(): yield", "def gen(): pass"],
+        "answer": 0
+    },
+    {
+        "niveau": 49,
+        "question": "Que fait 'yield' ?",
+        "options": ["Retourne un générateur", "Retourne une liste", "Arrête la fonction", "Lance une exception"],
+        "answer": 0
+    },
+    {
+        "niveau": 50,
+        "question": "Comment lit-on un fichier ligne par ligne ?",
+        "options": ["for line in open('file.txt'):", "readline('file.txt')", "open('file.txt').read()", "file.readLines()"],
+        "answer": 0
+    }
+]
+{
+        "niveau": 51,
+        "question": "Quel mot-clé permet de créer une fonction anonyme ?",
+        "options": ["lambda", "def", "function", "anon"],
+        "answer": 0
+    },
+{
+        "niveau": 52,
+        "question": "Comment appelle-t-on une fonction récursive ?",
+        "options": ["Elle s'appelle elle-même", "Elle s’exécute automatiquement", "Elle ne retourne rien", "C’est une fonction anonyme"],
+        "answer": 0
+    },
+{
+        "niveau": 53,
+        "question": "Quel symbole permet d'importer un module en Python ?",
+        "options": ["import", "#", "include", "require"],
+        "answer": 0
+    },
+{
+        "niveau": 54,
+        "question": "Comment afficher un texte sans retour à la ligne ?",
+        "options": ["print('Hello', end='')", "print('Hello', stop='')", "echo('Hello')", "printline('Hello')"],
+        "answer": 0
+    },
+{
+        "niveau": 55,
+        "question": "Quelle fonction transforme une chaîne en entier ?",
+        "options": ["int()", "str()", "float()", "eval()"],
+        "answer": 0
+    },
+{
+        "niveau": 56,
+        "question": "Quelle méthode supprime un élément par sa valeur dans une liste ?",
+        "options": ["remove()", "delete()", "pop()", "erase()"],
+        "answer": 0
+    },
+{
+        "niveau": 57,
+        "question": "Quelle méthode trie une liste ?",
+        "options": ["sort()", "order()", "arrange()", "align()"],
+        "answer": 0
+    },
+{
+        "niveau": 58,
+        "question": "Que fait 'reversed()' ?",
+        "options": ["Inverse une séquence", "Trie une liste", "Supprime un élément", "Retourne None"],
+        "answer": 0
+    },
+    {
+        "niveau": 59,
+        "question": "Quelle est la sortie ?\nprint(9 % 4)",
+        "options": ["1", "2", "3", "0"],
+        "answer": 1
+    },
+    {
+        "niveau": 60,
+        "question": "Quel mot-clé est utilisé pour définir une classe ?",
+        "options": ["class", "define", "object", "struct"],
+        "answer": 0
+    },
+    {
+        "niveau": 61,
+        "question": "Quel est le résultat ?\nprint('3' + '4')",
+        "options": ["34", "7", "Erreur", "3+4"],
+        "answer": 0
+    },
+    {
+        "niveau": 62,
+        "question": "Quel est le mot-clé pour vérifier plusieurs conditions ?",
+        "options": ["elif", "elseif", "else if", "orif"],
+        "answer": 0
+    },
+    {
+        "niveau": 63,
+        "question": "Comment vérifier si une valeur est dans une liste ?",
+        "options": ["in", "has", "include", "with"],
+        "answer": 0
+    },
+    {
+        "niveau": 64,
+        "question": "Que signifie 'None' en Python ?",
+        "options": ["Absence de valeur", "Zéro", "Faux", "Erreur"],
+        "answer": 0
+    },
+    {
+        "niveau": 65,
+        "question": "Que retourne 'type([])' ?",
+        "options": ["<class 'list'>", "<class 'array'>", "<class 'object'>", "<class 'dict'>"],
+        "answer": 0
+    },
+    {
+        "niveau": 66,
+        "question": "Comment créer une chaîne sur plusieurs lignes ?",
+        "options": ["'''texte'''", "\"\"\"texte\"\"\"", "Toutes les réponses", "Impossible"],
+        "answer": 2
+    },
+    {
+        "niveau": 67,
+        "question": "Que fait la méthode 'upper()' ?",
+        "options": ["Met en majuscules", "Inverse la chaîne", "Met en minuscules", "Supprime les espaces"],
+        "answer": 0
+    },
+    {
+        "niveau": 68,
+        "question": "Quelle est la différence entre 'list()' et '[]' ?",
+        "options": ["Aucune", "list() est plus rapide", "[] crée un tuple", "list() crée une chaîne"],
+        "answer": 0
+    },
+    {
+        "niveau": 69,
+        "question": "Que fait la méthode 'split()' ?",
+        "options": ["Divise une chaîne", "Fusionne des chaînes", "Supprime des mots", "Inverse une chaîne"],
+        "answer": 0
+    },
+    {
+        "niveau": 70,
+        "question": "Quelle est la sortie ?\nprint(10 != 5)",
+        "options": ["True", "False", "Erreur", "None"],
+        "answer": 0
+    },
+    {
+        "niveau": 71,
+        "question": "Quelle est la méthode opposée de 'append()' ?",
+        "options": ["pop()", "add()", "insert()", "removeLast()"],
+        "answer": 0
+    },
+    {
+        "niveau": 72,
+        "question": "Quelle est la méthode pour obtenir une sous-chaîne ?",
+        "options": ["slice", "sub", "substring", "strcut"],
+        "answer": 0
+    },
+    {
+        "niveau": 73,
+        "question": "Que fait 'int(\"5\") + 1' ?",
+        "options": ["6", "51", "Erreur", "5"],
+        "answer": 0
+    },
+    {
+        "niveau": 74,
+        "question": "Quel est le mot-clé pour définir une condition ?",
+        "options": ["if", "when", "case", "cond"],
+        "answer": 0
+    },
+    {
+        "niveau": 75,
+        "question": "Que signifie 'PEP8' ?",
+        "options": ["Style de codage Python", "Bibliothèque standard", "Erreur Python", "Un module spécial"],
+        "answer": 0
+    },
+    {
+        "niveau": 76,
+        "question": "Quel est le symbole de l'opérateur logique 'et' ?",
+        "options": ["and", "&&", "&", "+"],
+        "answer": 0
+    },
+    {
+        "niveau": 77,
+        "question": "Que signifie l'opérateur '//' ?",
+        "options": ["Division entière", "Modulo", "Division normale", "Erreur"],
+        "answer": 0
+    },
+    {
+        "niveau": 78,
+        "question": "Quelle est la fonction pour obtenir une saisie utilisateur ?",
+        "options": ["input()", "read()", "scan()", "get()"],
+        "answer": 0
+    },
+    {
+        "niveau": 79,
+        "question": "Quel module est utilisé pour manipuler des dates ?",
+        "options": ["datetime", "time", "calendar", "date"],
+        "answer": 0
+    },
+    {
+        "niveau": 80,
+        "question": "Que signifie 'def' en Python ?",
+        "options": ["Définir une fonction", "Créer une classe", "Créer une variable", "Créer une boucle"],
+        "answer": 0
+    },
+    {
+        "niveau": 81,
+        "question": "Quel mot-clé permet de quitter une fonction ?",
+        "options": ["return", "break", "exit", "continue"],
+        "answer": 0
+    },
+    {
+        "niveau": 82,
+        "question": "Que retourne 'range(3)' ?",
+        "options": ["0,1,2", "1,2,3", "Erreur", "3,2,1"],
+        "answer": 0
+    },
+    {
+        "niveau": 83,
+        "question": "Quel est le type de '3.14' ?",
+        "options": ["float", "int", "str", "double"],
+        "answer": 0
+    },
+    {
+        "niveau": 84,
+        "question": "Comment commenter plusieurs lignes ?",
+        "options": ["''' texte '''", "### texte ###", "// texte", "!! texte !!"],
+        "answer": 0
+    },
+    {
+        "niveau": 85,
+        "question": "Quelle fonction affiche du texte ?",
+        "options": ["print()", "show()", "write()", "display()"],
+        "answer": 0
+    },
+    {
+        "niveau": 86,
+        "question": "Quel est le symbole d'affectation ?",
+        "options": ["=", "==", ":=", "=>"],
+        "answer": 0
+    },
+    {
+        "niveau": 87,
+        "question": "Que fait 'int(\"abc\")' ?",
+        "options": ["Erreur", "0", "abc", "None"],
+        "answer": 0
+    },
+    {
+        "niveau": 88,
+        "question": "Que fait 'float(\"2.5\")' ?",
+        "options": ["2.5", "Erreur", "25", "None"],
+        "answer": 0
+    },
+    {
+        "niveau": 89,
+        "question": "Quelle fonction donne la longueur d’une chaîne ?",
+        "options": ["len()", "length()", "size()", "count()"],
+        "answer": 0
+    },
+    {
+        "niveau": 90,
+        "question": "Quelle structure permet de répéter un bloc ?",
+        "options": ["while", "if", "def", "try"],
+        "answer": 0
+    },
+    {
+        "niveau": 91,
+        "question": "Quelle méthode transforme une chaîne en minuscules ?",
+        "options": ["lower()", "down()", "minimize()", "small()"],
+        "answer": 0
+    },
+    {
+        "niveau": 92,
+        "question": "Quel est le type de {'a': 1} ?",
+        "options": ["dict", "set", "list", "tuple"],
+        "answer": 0
+    },
+    {
+        "niveau": 93,
+        "question": "Comment accéder à une valeur de dictionnaire ?",
+        "options": ["par clé", "par index", "par boucle", "par ordre"],
+        "answer": 0
+    },
+    {
+        "niveau": 94,
+        "question": "Que fait 'dict.keys()' ?",
+        "options": ["Retourne les clés", "Retourne les valeurs", "Trie les éléments", "Ajoute une clé"],
+        "answer": 0
+    },
+    {
+        "niveau": 95,
+        "question": "Quelle est la sortie ?\nprint('abc'.upper())",
+        "options": ["ABC", "abc", "Abc", "Erreur"],
+        "answer": 0
+    },
+    {
+        "niveau": 96,
+        "question": "Que fait 'isinstance(5, int)' ?",
+        "options": ["True", "False", "Erreur", "None"],
+        "answer": 0
+    },
+    {
+        "niveau": 97,
+        "question": "Que signifie 'elif' ?",
+        "options": ["else if", "else", "if", "si non"],
+        "answer": 0
+    },
+    {
+        "niveau": 98,
+        "question": "Quel symbole représente le 'ou' logique ?",
+        "options": ["or", "||", "|", "OU"],
+        "answer": 0
+    },
+    {
+        "niveau": 99,
+        "question": "Comment créer un tuple ?",
+        "options": ["(1, 2)", "[1, 2]", "{1, 2}", "tuple[1, 2]"],
+        "answer": 0
+    },
+    {
+        "niveau": 100,
+        "question": "Que fait la méthode 'get()' dans un dict ?",
+        "options": ["Retourne une valeur", "Ajoute une valeur", "Supprime une clé", "Copie le dictionnaire"],
+        "answer": 0
+    }
+    {
+        "niveau": 101,
+        "question": "Quel mot-clé permet d'importer une partie d'un module ?",
+        "options": ["from", "include", "require", "export"],
+        "answer": 0
+    },
+    {
+        "niveau": 102,
+        "question": "Que fait 'open(\"f.txt\", \"w\")' ?",
+        "options": ["Ouvre en écriture", "Ouvre en lecture", "Ajoute au fichier", "Lit ligne par ligne"],
+        "answer": 0
+    },
+    {
+        "niveau": 103,
+        "question": "Quelle méthode permet de copier une liste ?",
+        "options": ["copy()", "clone()", "duplicate()", "replicate()"],
+        "answer": 0
+    },
+    {
+        "niveau": 104,
+        "question": "Quel est le type de (1,) ?",
+        "options": ["tuple", "list", "int", "set"],
+        "answer": 0
+    },
+    {
+        "niveau": 105,
+        "question": "Que retourne bool([]) ?",
+        "options": ["False", "True", "None", "Erreur"],
+        "answer": 0
+    },
+    {
+        "niveau": 106,
+        "question": "Quelle est la sortie ?\nprint(2 in [1, 2, 3])",
+        "options": ["True", "False", "Erreur", "None"],
+        "answer": 0
+    },
+    {
+        "niveau": 107,
+        "question": "Que fait zip([1,2],[\"a\",\"b\"]) ?",
+        "options": ["Associe les éléments", "Additionne les éléments", "Trie les listes", "Fusionne en chaîne"],
+        "answer": 0
+    },
+    {
+        "niveau": 108,
+        "question": "Quel est le rôle de 'map()' ?",
+        "options": ["Applique une fonction à chaque élément", "Filtre une liste", "Trie une liste", "Supprime des doublons"],
+        "answer": 0
+    },
+    {
+        "niveau": 109,
+        "question": "Que fait la fonction 'filter()' ?",
+        "options": ["Filtre selon une condition", "Trie les éléments", "Multiplie les valeurs", "Copie une liste"],
+        "answer": 0
+    },
+    {
+        "niveau": 110,
+        "question": "Quelle est la syntaxe correcte pour une liste en compréhension ?",
+        "options": ["[x for x in range(5)]", "list(x in range(5))", "[x => range(5)]", "(x for x in range(5))"],
+        "answer": 0
+    },
+    {
+        "niveau": 111,
+        "question": "Que signifie '__str__()' dans une classe ?",
+        "options": ["Méthode d'affichage", "Constructeur", "Destructeur", "Getter"],
+        "answer": 0
+    },
+    {
+        "niveau": 112,
+        "question": "Quelle méthode d’un fichier lit toutes les lignes ?",
+        "options": ["readlines()", "read()", "readline()", "lines()"],
+        "answer": 0
+    },
+    {
+        "niveau": 113,
+        "question": "Quel mot-clé permet de définir une classe fille ?",
+        "options": ["class Nom(SuperClasse):", "inherit Nom from SuperClasse", "Nom extends SuperClasse", "class Nom < SuperClasse"],
+        "answer": 0
+    },
+    {
+        "niveau": 114,
+        "question": "Que fait '__name__' quand on exécute un fichier directement ?",
+        "options": ["Il vaut '__main__'", "Il vaut '__file__'", "Il vaut 'script'", "Erreur"],
+        "answer": 0
+    },
+    {
+        "niveau": 115,
+        "question": "Que fait la méthode 'join()' ?",
+        "options": ["Fusionne une liste de chaînes", "Sépare une chaîne", "Ajoute une chaîne", "Concatène deux listes"],
+        "answer": 0
+    },
+    {
+        "niveau": 116,
+        "question": "Quelle fonction retourne le maximum d’une liste ?",
+        "options": ["max()", "maximum()", "high()", "top()"],
+        "answer": 0
+    },
+    {
+        "niveau": 117,
+        "question": "Quelle fonction retourne le minimum d’une liste ?",
+        "options": ["min()", "minimum()", "low()", "bottom()"],
+        "answer": 0
+    },
+    {
+        "niveau": 118,
+        "question": "Que fait 'a += 1' ?",
+        "options": ["Incrémente a", "Décrémente a", "Multiplie a", "Divise a"],
+        "answer": 0
+    },
+    {
+        "niveau": 119,
+        "question": "Quelle est la sortie ?\nprint(type({1,2,3}))",
+        "options": ["<class 'set'>", "<class 'list'>", "<class 'dict'>", "<class 'tuple'>"],
+        "answer": 0
+    },
+    {
+        "niveau": 120,
+        "question": "Que fait 'set()' ?",
+        "options": ["Crée un ensemble unique", "Trie une liste", "Crée une paire", "Crée un tuple"],
+        "answer": 0
+    },
+    {
+        "niveau": 121,
+        "question": "Que fait la méthode 'clear()' sur une liste ?",
+        "options": ["Vide la liste", "Copie la liste", "Supprime un élément", "Ajoute un élément"],
+        "answer": 0
+    },
+    {
+        "niveau": 122,
+        "question": "Que fait 'del liste[0]' ?",
+        "options": ["Supprime l'élément à l’index 0", "Vide la liste", "Supprime toute la liste", "Rien"],
+        "answer": 0
+    },
+    {
+        "niveau": 123,
+        "question": "Quelle méthode retourne l’index d’un élément ?",
+        "options": ["index()", "find()", "locate()", "position()"],
+        "answer": 0
+    },
+    {
+        "niveau": 124,
+        "question": "Comment créer une chaîne formatée ?",
+        "options": ["f\"texte {var}\"", "\"texte\" + var", "format(texte)", "str(var)"],
+        "answer": 0
+    },
+    {
+        "niveau": 125,
+        "question": "Que fait 'sorted()' ?",
+        "options": ["Trie une séquence", "Inverse une liste", "Fusionne des listes", "Rien"],
+        "answer": 0
+    },
+    {
+        "niveau": 126,
+        "question": "Quel est le type de retour de 'range()' ?",
+        "options": ["range", "list", "tuple", "generator"],
+        "answer": 0
+    },
+    {
+        "niveau": 127,
+        "question": "Quelle est la sortie ?\nprint(list(\"abc\"))",
+        "options": ["['a', 'b', 'c']", "\"abc\"", "[abc]", "Erreur"],
+        "answer": 0
+    },
+    {
+        "niveau": 128,
+        "question": "Quel est le rôle de 'enumerate()' ?",
+        "options": ["Fournit index et valeur", "Trie une liste", "Inverse une liste", "Ajoute des index"],
+        "answer": 0
+    },
+    {
+        "niveau": 129,
+        "question": "Comment convertir une chaîne en liste ?",
+        "options": ["list(\"abc\")", "split(\"abc\")", "toList(\"abc\")", "convert(\"abc\")"],
+        "answer": 0
+    },
+    {
+        "niveau": 130,
+        "question": "Que retourne 'len(())' ?",
+        "options": ["0", "1", "Erreur", "None"],
+        "answer": 0
+    },
+    {
+        "niveau": 131,
+        "question": "Quel mot-clé permet de continuer une boucle ?",
+        "options": ["continue", "skip", "next", "pass"],
+        "answer": 0
+    },
+    {
+        "niveau": 132,
+        "question": "Quel est le type de {} vide ?",
+        "options": ["dict", "set", "list", "None"],
+        "answer": 0
+    },
+    {
+        "niveau": 133,
+        "question": "Quelle méthode vérifie la présence d'une clé dans un dict ?",
+        "options": ["in", "hasKey()", "exists()", "find()"],
+        "answer": 0
+    },
+    {
+        "niveau": 134,
+        "question": "Quel est le type de retour de input() ?",
+        "options": ["str", "int", "float", "bool"],
+        "answer": 0
+    },
+    {
+        "niveau": 135,
+        "question": "Que fait 'try...except' ?",
+        "options": ["Gère les exceptions", "Teste la valeur", "Crée une fonction", "Interrompt une boucle"],
+        "answer": 0
+    },
+    {
+        "niveau": 136,
+        "question": "Que signifie EOFError ?",
+        "options": ["Fin de fichier atteinte", "Erreur d'entrée clavier", "Erreur de compilation", "Erreur de boucle"],
+        "answer": 0
+    },
+    {
+        "niveau": 137,
+        "question": "Que signifie 'finally' ?",
+        "options": ["Bloc exécuté quoi qu’il arrive", "Fin de boucle", "Condition non remplie", "Sinon"],
+        "answer": 0
+    },
+    {
+        "niveau": 138,
+        "question": "Que fait 'is' ?",
+        "options": ["Compare l'identité", "Compare la valeur", "Affecte une variable", "Rien"],
+        "answer": 0
+    },
+    {
+        "niveau": 139,
+        "question": "Comment vérifier si un objet est None ?",
+        "options": ["if obj is None:", "if obj == null:", "if obj isEmpty:", "if not obj:"],
+        "answer": 0
+    },
+    {
+        "niveau": 140,
+        "question": "Comment générer un entier aléatoire ?",
+        "options": ["random.randint(a, b)", "rand(a, b)", "random.number()", "randint.random(a, b)"],
+        "answer": 0
+    },
+    {
+        "niveau": 141,
+        "question": "Quel est le rôle de 'time.sleep()' ?",
+        "options": ["Pause le programme", "Arrête le temps", "Démarre une boucle", "Recharge le module"],
+        "answer": 0
+    },
+    {
+        "niveau": 142,
+        "question": "Que fait '__repr__()' ?",
+        "options": ["Représentation développeur", "Affichage utilisateur", "Nom de la classe", "Retourne None"],
+        "answer": 0
+    },
+    {
+        "niveau": 143,
+        "question": "Que fait '__eq__()' ?",
+        "options": ["Teste l’égalité", "Additionne", "Retourne l’objet", "Crée une copie"],
+        "answer": 0
+    },
+    {
+        "niveau": 144,
+        "question": "Que fait '__len__()' ?",
+        "options": ["Retourne la taille", "Retourne le nom", "Teste la longueur", "Copie une liste"],
+        "answer": 0
+    },
+    {
+        "niveau": 145,
+        "question": "Quelle fonction convertit un objet en chaîne ?",
+        "options": ["str()", "strf()", "string()", "repr()"],
+        "answer": 0
+    },
+    {
+        "niveau": 146,
+        "question": "Quelle méthode transforme un int en string ?",
+        "options": ["str()", "chr()", "ord()", "toString()"],
+        "answer": 0
+    },
+    {
+        "niveau": 147,
+        "question": "Comment éviter l'erreur si une clé n'existe pas dans un dict ?",
+        "options": ["get()", "[]", "try/except", "hasKey()"],
+        "answer": 0
+    },
+    {
+        "niveau": 148,
+        "question": "Que fait 'in' avec une string ?",
+        "options": ["Vérifie la présence d’un sous-texte", "Additionne les lettres", "Trie les caractères", "Convertit en liste"],
+        "answer": 0
+    },
+    {
+        "niveau": 149,
+        "question": "Quel est le mot-clé pour les boucles basées sur un intervalle ?",
+        "options": ["for", "loop", "repeat", "range"],
+        "answer": 0
+    },
+    {
+        "niveau": 150,
+        "question": "Quelle méthode ajoute un élément au dictionnaire ?",
+        "options": ["dict['clé'] = valeur", "add()", "append()", "insert()"],
+        "answer": 0
+    }{
+        "niveau": 151,
+        "question": "Que fait la méthode setdefault() d’un dictionnaire ?",
+        "options": ["Retourne la valeur si la clé existe, sinon l’ajoute", "Supprime une clé", "Modifie la clé", "Trie le dictionnaire"],
+        "answer": 0
+    },
+    {
+        "niveau": 152,
+        "question": "Quelle est la sortie ?\nprint(\"Python\"[::-1])",
+        "options": ["nohtyP", "Pytho", "Erreur", "nothyP"],
+        "answer": 0
+    },
+    {
+        "niveau": 153,
+        "question": "Comment convertir une liste en tuple ?",
+        "options": ["tuple(liste)", "list(tuple)", "set(liste)", "array(liste)"],
+        "answer": 0
+    },
+    {
+        "niveau": 154,
+        "question": "Quel est le rôle de chr() ?",
+        "options": ["Convertit un entier en caractère", "Convertit un string en int", "Crée une chaîne vide", "Arrondit une valeur"],
+        "answer": 0
+    },
+    {
+        "niveau": 155,
+        "question": "Que fait 'os.getcwd()' ?",
+        "options": ["Retourne le répertoire actuel", "Efface un fichier", "Crée un répertoire", "Change le chemin"],
+        "answer": 0
+    },
+    {
+        "niveau": 156,
+        "question": "Quelle méthode permet de vérifier si une chaîne commence par un mot ?",
+        "options": ["startswith()", "start()", "match()", "begins()"],
+        "answer": 0
+    },
+    {
+        "niveau": 157,
+        "question": "Quelle est la valeur de 10 % 3 ?",
+        "options": ["1", "0", "3", "10"],
+        "answer": 0
+    },
+    {
+        "niveau": 158,
+        "question": "Que fait int(\"10\") ?",
+        "options": ["Convertit en entier", "Retourne une chaîne", "Erreur", "Ajoute 10"],
+        "answer": 0
+    },
+    {
+        "niveau": 159,
+        "question": "Que fait .split() ?",
+        "options": ["Sépare une chaîne en liste", "Fusionne une chaîne", "Trie une chaîne", "Multiplie une chaîne"],
+        "answer": 0
+    },
+    {
+        "niveau": 160,
+        "question": "Que fait 'all([True, False])' ?",
+        "options": ["False", "True", "None", "Erreur"],
+        "answer": 0
+    },
+    {
+        "niveau": 161,
+        "question": "Quel opérateur permet de comparer deux valeurs ?",
+        "options": ["==", "=", "=>", "<>"],
+        "answer": 0
+    },
+    {
+        "niveau": 162,
+        "question": "Comment inverser une liste ?",
+        "options": ["list[::-1]", "reverse(list)", "list.reverse()", "list = list * -1"],
+        "answer": 0
+    },
+    {
+        "niveau": 163,
+        "question": "Quelle fonction retourne la somme d’une liste ?",
+        "options": ["sum()", "total()", "add()", "reduce()"],
+        "answer": 0
+    },
+    {
+        "niveau": 164,
+        "question": "Que fait any([]) ?",
+        "options": ["False", "True", "None", "Erreur"],
+        "answer": 0
+    },
+    {
+        "niveau": 165,
+        "question": "Que fait la fonction bin(4) ?",
+        "options": ["Convertit en binaire", "Convertit en hexadécimal", "Convertit en float", "Erreur"],
+        "answer": 0
+    },
+    {
+        "niveau": 166,
+        "question": "Quel opérateur logique signifie 'ET' ?",
+        "options": ["and", "or", "not", "=="],
+        "answer": 0
+    },
+    {
+        "niveau": 167,
+        "question": "Quelle méthode retourne la valeur absolue ?",
+        "options": ["abs()", "fabs()", "math.abs()", "absolute()"],
+        "answer": 0
+    },
+    {
+        "niveau": 168,
+        "question": "Quelle est la sortie ?\nprint(\"a\" * 3)",
+        "options": ["aaa", "a3", "Erreur", "3a"],
+        "answer": 0
+    },
+    {
+        "niveau": 169,
+        "question": "Quel est le type de retour de input() ?",
+        "options": ["str", "int", "bool", "None"],
+        "answer": 0
+    },
+    {
+        "niveau": 170,
+        "question": "Que fait 'a = [1,2]; b = a; b.append(3)' ?",
+        "options": ["a et b sont modifiées", "Seul b est modifié", "Erreur", "Seul a est modifié"],
+        "answer": 0
+    },
+    {
+        "niveau": 171,
+        "question": "Comment créer une copie indépendante d’une liste ?",
+        "options": ["list.copy()", "list = other", "list += other", "list == other"],
+        "answer": 0
+    },
+    {
+        "niveau": 172,
+        "question": "Que retourne len({}) ?",
+        "options": ["0", "1", "None", "Erreur"],
+        "answer": 0
+    },
+    {
+        "niveau": 173,
+        "question": "Que fait sorted([3,1,2]) ?",
+        "options": ["[1,2,3]", "[3,1,2]", "[2,1,3]", "[3,2,1]"],
+        "answer": 0
+    },
+    {
+        "niveau": 174,
+        "question": "Quel est le rôle de '__del__()' ?",
+        "options": ["Destructeur", "Constructeur", "Copieur", "Égaliseur"],
+        "answer": 0
+    },
+    {
+        "niveau": 175,
+        "question": "Que fait 'del ma_liste[1]' ?",
+        "options": ["Supprime l’élément à l’indice 1", "Ajoute un élément", "Vide la liste", "Multiplie la liste"],
+        "answer": 0
+    },
+    {
+        "niveau": 176,
+        "question": "Comment inverser un dictionnaire (clé ↔ valeur) ?",
+        "options": ["dict((v,k) for k,v in d.items())", "reverse(d)", "d.invert()", "d.flip()"],
+        "answer": 0
+    },
+    {
+        "niveau": 177,
+        "question": "Que fait 'enumerate()' ?",
+        "options": ["Retourne index et valeur", "Trie les éléments", "Crée des paires", "Multiplie les listes"],
+        "answer": 0
+    },
+    {
+        "niveau": 178,
+        "question": "Comment savoir si une liste est vide ?",
+        "options": ["if not liste", "if liste == None", "if liste == 0", "if liste.empty()"],
+        "answer": 0
+    },
+    {
+        "niveau": 179,
+        "question": "Quel est le type de {1,2,3} ?",
+        "options": ["set", "list", "dict", "tuple"],
+        "answer": 0
+    },
+    {
+        "niveau": 180,
+        "question": "Quel mot-clé interrompt une boucle ?",
+        "options": ["break", "continue", "exit", "stop"],
+        "answer": 0
+    },
+    {
+        "niveau": 181,
+        "question": "Quel est le rôle de 'with open(...) as f:' ?",
+        "options": ["Ouvre un fichier en gérant sa fermeture", "Ouvre sans fermer", "Ferme sans ouvrir", "Crée un fichier temporaire"],
+        "answer": 0
+    },
+    {
+        "niveau": 182,
+        "question": "Que fait la méthode strip() ?",
+        "options": ["Supprime les espaces en début et fin", "Remplace les espaces", "Ajoute des espaces", "Convertit en int"],
+        "answer": 0
+    },
+    {
+        "niveau": 183,
+        "question": "Quelle est la sortie ?\nprint(\"py\" + \"thon\")",
+        "options": ["python", "py thon", "py+thon", "Erreur"],
+        "answer": 0
+    },
+    {
+        "niveau": 184,
+        "question": "Que fait 'assert x > 0' ?",
+        "options": ["Lève une exception si x ≤ 0", "Teste x", "Crée x", "Compare x à 0"],
+        "answer": 0
+    },
+    {
+        "niveau": 185,
+        "question": "Quel module permet de manipuler les dates ?",
+        "options": ["datetime", "date", "time", "calendar"],
+        "answer": 0
+    },
+    {
+        "niveau": 186,
+        "question": "Que retourne 'range(1,5)' ?",
+        "options": ["[1, 2, 3, 4]", "[1,2,3,4,5]", "[0,1,2,3,4]", "[5,4,3,2,1]"],
+        "answer": 0
+    },
+    {
+        "niveau": 187,
+        "question": "Que fait isinstance(3, int) ?",
+        "options": ["Retourne True", "Retourne False", "Erreur", "Crée un entier"],
+        "answer": 0
+    },
+    {
+        "niveau": 188,
+        "question": "Comment écrire un commentaire en Python ?",
+        "options": ["# texte", "// texte", "-- texte", "/* texte */"],
+        "answer": 0
+    },
+    {
+        "niveau": 189,
+        "question": "Quelle méthode retourne les éléments (clé, valeur) ?",
+        "options": ["items()", "values()", "keys()", "pairs()"],
+        "answer": 0
+    },
+    {
+        "niveau": 190,
+        "question": "Quelle est la valeur de not False ?",
+        "options": ["True", "False", "None", "Erreur"],
+        "answer": 0
+    },
+    {
+        "niveau": 191,
+        "question": "Quel est le résultat de 2 ** 3 ?",
+        "options": ["8", "6", "9", "Erreur"],
+        "answer": 0
+    },
+    {
+        "niveau": 192,
+        "question": "Que fait 'float(\"3.14\")' ?",
+        "options": ["3.14", "\"3.14\"", "Erreur", "3"],
+        "answer": 0
+    },
+    {
+        "niveau": 193,
+        "question": "Que retourne type(True) ?",
+        "options": ["<class 'bool'>", "<class 'int'>", "<class 'str'>", "None"],
+        "answer": 0
+    },
+    {
+        "niveau": 194,
+        "question": "Comment convertir un float en entier ?",
+        "options": ["int(3.14)", "str(3.14)", "float(3.14)", "round(3.14)"],
+        "answer": 0
+    },
+    {
+        "niveau": 195,
+        "question": "Quel est l'opérateur pour le OU logique ?",
+        "options": ["or", "and", "not", "xor"],
+        "answer": 0
+    },
+    {
+        "niveau": 196,
+        "question": "Quel mot-clé pour créer une fonction ?",
+        "options": ["def", "function", "fun", "lambda"],
+        "answer": 0
+    },
+    {
+        "niveau": 197,
+        "question": "Quelle fonction convertit en chaîne ?",
+        "options": ["str()", "int()", "float()", "bool()"],
+        "answer": 0
+    },
+    {
+        "niveau": 198,
+        "question": "Quel est le type de retour de len(\"abc\") ?",
+        "options": ["int", "str", "float", "list"],
+        "answer": 0
+    },
+    {
+        "niveau": 199,
+        "question": "Que retourne type([]) ?",
+        "options": ["<class 'list'>", "<class 'tuple'>", "<class 'dict'>", "<class 'set'>"],
+        "answer": 0
+    },
+    {
+        "niveau": 200,
+        "question": "Quel est le résultat de bool(\"\") ?",
+        "options": ["False", "True", "None", "Erreur"],
+        "answer": 0
+    }
